@@ -1,36 +1,32 @@
 use std::collections::HashMap;
 
-use anyhow::{Context, Result};
-
 crate::day!(part1, part2);
 
-fn part1(input: &str) -> Result<usize> {
+fn part1(input: &str) -> usize {
     let mut counts: HashMap<usize, usize> = HashMap::new();
-    input.lines().try_for_each(|l| {
-        let n = l.parse::<usize>().context("failed to parse line")?;
+    input.lines().for_each(|l| {
+        let n = l.parse::<usize>().expect("failed to parse line");
         counts.entry(n).and_modify(|c| *c += 1).or_insert(1);
-        Ok::<(), anyhow::Error>(())
-    })?;
+    });
     let mut sorted: Vec<(usize, usize)> = counts.into_iter().collect();
     sorted.sort_by_key(|&(_, count)| std::cmp::Reverse(count));
-    return Ok(sorted[0].0 * sorted[1].0 * sorted[2].0)
+    return sorted[0].0 * sorted[1].0 * sorted[2].0
 }
 
-fn part2(input: &str) -> Result<usize> {
+fn part2(input: &str) -> usize {
     let mut counts: HashMap<usize, usize> = HashMap::new();
-    input.lines().try_for_each(|l| {
-        let n = l.parse::<usize>().context("failed to parse line")?;
+    input.lines().for_each(|l| {
+        let n = l.parse::<usize>().expect("failed to parse line");
         counts.entry(n).and_modify(|c| *c += 1).or_insert(1);
-        Ok::<(), anyhow::Error>(())
-    })?;
+    });
     let mut sorted: Vec<(usize, usize)> = counts.into_iter().collect();
     sorted.sort_by_key(|&(_, count)| count);
-    return Ok(sorted[0].0 * sorted[1].0 * sorted[2].0)
+    return sorted[0].0 * sorted[1].0 * sorted[2].0
 }
 
 crate::tests!{
-    part1(TEST_INPUT) -> 186276,
-    part2(TEST_INPUT) -> 193050
+    p1: TEST_INPUT => 186276;
+    p2: TEST_INPUT => 193050;
 }
 
 #[cfg(test)]
