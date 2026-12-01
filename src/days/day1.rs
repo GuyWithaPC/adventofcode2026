@@ -1,27 +1,58 @@
-use std::collections::HashMap;
-
 crate::day!(part1, part2);
 
 fn part1(input: &str) -> usize {
-    let mut counts: HashMap<usize, usize> = HashMap::new();
+    let mut counts: [u8; 1000] = [0; 1000];
     input.lines().for_each(|l| {
         let n = l.parse::<usize>().expect("failed to parse line");
-        counts.entry(n).and_modify(|c| *c += 1).or_insert(1);
+        counts[n] += 1;
     });
-    let mut sorted: Vec<(usize, usize)> = counts.into_iter().collect();
-    sorted.sort_by_key(|&(_, count)| std::cmp::Reverse(count));
-    return sorted[0].0 * sorted[1].0 * sorted[2].0
+    let (mut m1, mut m2, mut m3) = ((0, 0), (0, 0), (0, 0));
+    for i in 0..1000 as usize {
+        let count = counts[i];
+        if count > m1.0 {
+            if count > m2.0 {
+                if count > m3.0 {
+                    m1 = m2;
+                    m2 = m3;
+                    m3 = (count, i);
+                } else {
+                    m1 = m2;
+                    m2 = (count, i);
+                }
+            } else {
+                m1 = (count, i);
+            }
+        }
+    }
+    return m1.1 * m2.1 * m3.1;
 }
 
 fn part2(input: &str) -> usize {
-    let mut counts: HashMap<usize, usize> = HashMap::new();
+    let mut counts: [u8; 1000] = [0; 1000];
     input.lines().for_each(|l| {
         let n = l.parse::<usize>().expect("failed to parse line");
-        counts.entry(n).and_modify(|c| *c += 1).or_insert(1);
+        counts[n] += 1;
     });
-    let mut sorted: Vec<(usize, usize)> = counts.into_iter().collect();
-    sorted.sort_by_key(|&(_, count)| count);
-    return sorted[0].0 * sorted[1].0 * sorted[2].0
+    let (mut m1, mut m2, mut m3) = ((255, 0), (255, 0), (255, 0));
+    for i in 0..1000 as usize {
+        let count = counts[i];
+        if count == 0 { continue }
+        if count < m1.0 {
+            if count < m2.0 {
+                if count < m3.0 {
+                    m1 = m2;
+                    m2 = m3;
+                    m3 = (count, i);
+                } else {
+                    m1 = m2;
+                    m2 = (count, i);
+                }
+            } else {
+                m1 = (count, i);
+            }
+        }
+    }
+    return m1.1 * m2.1 * m3.1;
 }
 
 crate::tests!{
