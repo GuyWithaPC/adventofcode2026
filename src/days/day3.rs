@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-crate::day!(part1);
+crate::day!(part1, part2);
 
 struct Grid {
     pub width: usize,
@@ -55,10 +55,36 @@ fn part1(input: &str) -> usize {
     squares
 }
 
+fn part2(input: &str) -> usize {
+    let grid = parse_input(input);
+    let points: Vec<(usize, usize)> = grid.points.iter().copied().collect();
+    let mut squares = 0;
+    for (row_a, col_a) in points.iter().copied() {
+        for (row_b, col_b) in grid.points.iter().copied() {
+            if row_a >= row_b || col_a > col_b || (row_a == row_b && col_a == col_b) {
+                continue
+            }
+            let (diff_r, diff_c) = (row_b - row_a, col_b - col_a);
+            if col_a < diff_r || col_b < diff_r {
+                continue
+            }
+            if grid.points.contains(&(row_a + diff_c, col_a - diff_r)) && grid.points.contains(&(row_b + diff_c, col_b - diff_r)) {
+                squares += 1;
+            }
+        }
+    }
+    squares
+}
+
 crate::tests! {
 p1: "#.#.#
 .....
 #.#.#
 .....
-#.#.#" => 5
+#.#.#" => 5;
+p2: "#.###
+.##.#
+##.##
+.#.#.
+.##.#" => 5;
 }
