@@ -57,9 +57,8 @@ fn part1(input: &str) -> usize {
 
 fn part2(input: &str) -> usize {
     let grid = parse_input(input);
-    let points: Vec<(usize, usize)> = grid.points.iter().copied().collect();
     let mut squares = 0;
-    for (row_a, col_a) in points.iter().copied() {
+    for (row_a, col_a) in grid.points.iter().copied() {
         for (row_b, col_b) in grid.points.iter().copied() {
             if row_a >= row_b || col_a > col_b || (row_a == row_b && col_a == col_b) {
                 continue
