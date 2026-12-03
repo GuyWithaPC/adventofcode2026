@@ -1,24 +1,22 @@
-
 crate::day!(part1, part2);
 
 fn parse_program(input: &str) -> Vec<usize> {
-    input.chars().map(|c| match c {
-        'r' => 0,
-        'o' => 1,
-        'y' => 2,
-        'g' => 3,
-        'b' => 4,
-        'v' => 5,
-        uc => panic!("unexpected character {uc} in program")
-    }).collect()
+    input
+        .chars()
+        .map(|c| match c {
+            'r' => 0,
+            'o' => 1,
+            'y' => 2,
+            'g' => 3,
+            'b' => 4,
+            'v' => 5,
+            uc => panic!("unexpected character {uc} in program"),
+        })
+        .collect()
 }
 
 fn distance_mod6(a: usize, b: usize) -> usize {
-    if a < b {
-        b - a
-    } else {
-        (6 - a) + b
-    }
+    if a < b { b - a } else { (6 - a) + b }
 }
 
 fn part1(input: &str) -> usize {
@@ -58,7 +56,7 @@ fn part2(input: &str) -> usize {
     distance
 }
 
-crate::tests!{
+crate::tests! {
     p1: "obbvb" => 16;
     p2: "rybryb" => 32;
 }

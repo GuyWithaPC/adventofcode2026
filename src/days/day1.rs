@@ -36,7 +36,9 @@ fn part2(input: &str) -> usize {
     let (mut m1, mut m2, mut m3) = ((255, 0), (255, 0), (255, 0));
     for i in 0..1000 as usize {
         let count = counts[i];
-        if count == 0 { continue }
+        if count == 0 {
+            continue;
+        }
         if count < m1.0 {
             if count < m2.0 {
                 if count < m3.0 {
@@ -55,7 +57,7 @@ fn part2(input: &str) -> usize {
     return m1.1 * m2.1 * m3.1;
 }
 
-crate::tests!{
+crate::tests! {
     p1: TEST_INPUT => 186276;
     p2: TEST_INPUT => 193050;
 }

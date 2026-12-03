@@ -1,6 +1,5 @@
 use std::{any::Any, fmt::Display};
 
-
 pub trait Day {
     fn part1(&self, input: &str) -> anyhow::Result<String>;
     fn part2(&self, input: &str) -> anyhow::Result<String>;
@@ -22,17 +21,17 @@ fn stringify_context(e: Box<dyn Any + Send + 'static>) -> String {
     format!("{s}")
 }
 
-impl <T, U> Day for DayImpl<T, U>
-where T: Display, U: Display {
-
+impl<T, U> Day for DayImpl<T, U>
+where
+    T: Display,
+    U: Display,
+{
     fn part1(&self, input: &str) -> anyhow::Result<String> {
         let prev_hook = std::panic::take_hook();
         std::panic::set_hook(Box::new(|_| {}));
-        let res = match std::panic::catch_unwind(|| {
-            (self.p1)(input)
-        }) {
+        let res = match std::panic::catch_unwind(|| (self.p1)(input)) {
             Ok(v) => Ok(v.to_string()),
-            Err(e) => Err(anyhow::anyhow!(stringify_context(e)))
+            Err(e) => Err(anyhow::anyhow!(stringify_context(e))),
         };
         std::panic::set_hook(prev_hook);
         return res;
@@ -41,11 +40,9 @@ where T: Display, U: Display {
     fn part2(&self, input: &str) -> anyhow::Result<String> {
         let prev_hook = std::panic::take_hook();
         std::panic::set_hook(Box::new(|_| {}));
-        let res = match std::panic::catch_unwind(|| {
-            (self.p2)(input)
-        }) {
+        let res = match std::panic::catch_unwind(|| (self.p2)(input)) {
             Ok(v) => Ok(v.to_string()),
-            Err(e) => Err(anyhow::anyhow!(stringify_context(e)))
+            Err(e) => Err(anyhow::anyhow!(stringify_context(e))),
         };
         std::panic::set_hook(prev_hook);
         return res;
@@ -62,7 +59,7 @@ macro_rules! day {
         pub fn day() -> Box<dyn Day> {
             Box::new(DayImpl {
                 p1: unimp_day,
-                p2: unimp_day
+                p2: unimp_day,
             })
         }
     };
@@ -74,19 +71,16 @@ macro_rules! day {
         pub fn day() -> Box<dyn Day> {
             Box::new(DayImpl {
                 p1: $p1,
-                p2: unimp_day
+                p2: unimp_day,
             })
         }
     };
     ($p1:ident, $p2:ident) => {
         use crate::day::{Day, DayImpl};
         pub fn day() -> Box<dyn Day> {
-            Box::new(DayImpl {
-                p1: $p1,
-                p2: $p2
-            })
+            Box::new(DayImpl { p1: $p1, p2: $p2 })
         }
-    }
+    };
 }
 
 #[macro_export]

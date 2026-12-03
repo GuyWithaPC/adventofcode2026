@@ -24,30 +24,30 @@ fn main() -> anyhow::Result<()> {
             print!("Part 1 -> ");
             match solutions[i].part1(&input) {
                 Ok(v) => println!("{v}"),
-                Err(e) => println!("Error: {e}")
+                Err(e) => println!("Error: {e}"),
             }
             print!("Part 2 -> ");
             match solutions[i].part2(&input) {
                 Ok(v) => println!("{v}"),
-                Err(e) => println!("Error: {e}")
+                Err(e) => println!("Error: {e}"),
             }
         }
     } else {
         let i: usize = day_n as usize;
         if i >= solutions.len() {
-            return Err(anyhow::format_err!("Day {} is unimplemented", i + 1))
+            return Err(anyhow::format_err!("Day {} is unimplemented", i + 1));
         }
         println!("=== Day {} ===", i + 1);
         let input = get_input(i)?;
         print!("Part 1 -> ");
         match solutions[i].part1(&input) {
             Ok(v) => println!("{v}"),
-            Err(e) => println!("Error: {e}")
+            Err(e) => println!("Error: {e}"),
         }
         print!("Part 2 -> ");
         match solutions[i].part2(&input) {
             Ok(v) => println!("{v}"),
-            Err(e) => println!("Error: {e}")
+            Err(e) => println!("Error: {e}"),
         }
     }
     Ok(())

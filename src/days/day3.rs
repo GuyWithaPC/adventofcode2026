@@ -1,6 +1,3 @@
-
 crate::day!();
 
-crate::tests!{
-
-}
+crate::tests! {}
