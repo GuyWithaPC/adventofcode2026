@@ -61,13 +61,15 @@ fn part2(input: &str) -> usize {
     for (row_a, col_a) in grid.points.iter().copied() {
         for (row_b, col_b) in grid.points.iter().copied() {
             if row_a >= row_b || col_a > col_b || (row_a == row_b && col_a == col_b) {
-                continue
+                continue;
             }
             let (diff_r, diff_c) = (row_b - row_a, col_b - col_a);
             if col_a < diff_r || col_b < diff_r {
-                continue
+                continue;
             }
-            if grid.points.contains(&(row_a + diff_c, col_a - diff_r)) && grid.points.contains(&(row_b + diff_c, col_b - diff_r)) {
+            if grid.points.contains(&(row_a + diff_c, col_a - diff_r))
+                && grid.points.contains(&(row_b + diff_c, col_b - diff_r))
+            {
                 squares += 1;
             }
         }
