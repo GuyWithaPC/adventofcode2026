@@ -9,11 +9,18 @@ enum Op {
     Divide(usize),
     Replace(usize, usize),
     Octalize,
-    Backspace
+    Backspace,
 }
 
 mod parse {
-    use nom::{IResult, Parser, branch::alt, bytes::complete::tag, character::complete::{char, space1, usize}, multi::separated_list0, sequence::{delimited, preceded, separated_pair}};
+    use nom::{
+        IResult, Parser,
+        branch::alt,
+        bytes::complete::tag,
+        character::complete::{char, space1, usize},
+        multi::separated_list0,
+        sequence::{delimited, preceded, separated_pair},
+    };
 
     use super::Op;
 
@@ -25,7 +32,8 @@ mod parse {
             preceded(tag("/"), usize).map(|val| Op::Divide(val)),
             separated_pair(usize, tag("->"), usize).map(|(a, b)| Op::Replace(a, b)),
             usize.map(|val| Op::Append(val)),
-        )).parse(input)
+        ))
+        .parse(input)
     }
 
     fn button(input: &str) -> IResult<&str, Op> {
@@ -42,9 +50,13 @@ fn operate(val: usize, op: Op) -> usize {
         Op::Append(n) => val * 10 + n,
         Op::Multiply(n) => val * n,
         Op::Divide(n) => val / n,
-        Op::Replace(a, b) => val.to_string().replace(&a.to_string(), &b.to_string()).parse::<usize>().unwrap(),
+        Op::Replace(a, b) => val
+            .to_string()
+            .replace(&a.to_string(), &b.to_string())
+            .parse::<usize>()
+            .unwrap(),
         Op::Octalize => format!("{val:o}").parse::<usize>().unwrap(),
-        Op::Backspace => val / 10
+        Op::Backspace => val / 10,
     }
 }
 
@@ -63,7 +75,12 @@ fn part1(input: &str) -> usize {
     reachable.insert(0);
     for _ in 0..3 {
         // honestly the worst iterator ever
-        for n in reachable.iter().copied().collect::<Vec<usize>>().into_iter() {
+        for n in reachable
+            .iter()
+            .copied()
+            .collect::<Vec<usize>>()
+            .into_iter()
+        {
             for &op in ops.iter() {
                 reachable.insert(operate(n, op));
             }
@@ -78,7 +95,12 @@ fn part2(input: &str) -> usize {
     reachable.insert(0);
     loop {
         let mut new = false;
-        for n in reachable.iter().copied().collect::<Vec<usize>>().into_iter() {
+        for n in reachable
+            .iter()
+            .copied()
+            .collect::<Vec<usize>>()
+            .into_iter()
+        {
             for &op in ops.iter() {
                 new |= reachable.insert(operate_constrained(n, op))
             }

@@ -7,5 +7,11 @@ mod day4;
 mod day5;
 
 pub fn get() -> Vec<Box<dyn Day>> {
-    vec![day1::day(), day2::day(), day3::day(), day4::day(), day5::day()]
+    vec![
+        day1::day(),
+        day2::day(),
+        day3::day(),
+        day4::day(),
+        day5::day(),
+    ]
 }
