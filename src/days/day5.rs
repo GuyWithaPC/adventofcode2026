@@ -3,11 +3,11 @@ use std::collections::HashSet;
 crate::day!(part1, part2);
 
 #[derive(Debug, PartialEq, Clone, Copy)]
-enum Op {
+enum Op<'a> {
     Append(usize),
     Multiply(usize),
     Divide(usize),
-    Replace(usize, usize),
+    Replace(&'a str, &'a str),
     Octalize,
     Backspace,
 }
@@ -17,30 +17,30 @@ mod parse {
         IResult, Parser,
         branch::alt,
         bytes::complete::tag,
-        character::complete::{char, space1, usize},
+        character::complete::{char, digit1, space1, usize},
         multi::separated_list0,
         sequence::{delimited, preceded, separated_pair},
     };
 
     use super::Op;
 
-    fn button_inner(input: &str) -> IResult<&str, Op> {
+    fn button_inner<'a>(input: &'a str) -> IResult<&'a str, Op<'a>> {
         alt((
             tag("oct").map(|_| Op::Octalize),
             tag("bksp").map(|_| Op::Backspace),
             preceded(tag("*"), usize).map(|val| Op::Multiply(val)),
             preceded(tag("/"), usize).map(|val| Op::Divide(val)),
-            separated_pair(usize, tag("->"), usize).map(|(a, b)| Op::Replace(a, b)),
+            separated_pair(digit1, tag("->"), digit1).map(|(a, b)| Op::Replace(a, b)),
             usize.map(|val| Op::Append(val)),
         ))
         .parse(input)
     }
 
-    fn button(input: &str) -> IResult<&str, Op> {
+    fn button<'a>(input: &'a str) -> IResult<&'a str, Op<'a>> {
         delimited(char('['), button_inner, char(']')).parse(input)
     }
 
-    pub fn full(input: &str) -> IResult<&str, Vec<Op>> {
+    pub fn full<'a>(input: &'a str) -> IResult<&'a str, Vec<Op<'a>>> {
         separated_list0(space1, button).parse_complete(input)
     }
 }
@@ -50,12 +50,8 @@ fn operate(val: usize, op: Op) -> usize {
         Op::Append(n) => val * 10 + n,
         Op::Multiply(n) => val * n,
         Op::Divide(n) => val / n,
-        Op::Replace(a, b) => val
-            .to_string()
-            .replace(&a.to_string(), &b.to_string())
-            .parse::<usize>()
-            .unwrap(),
-        Op::Octalize => format!("{val:o}").parse::<usize>().unwrap(),
+        Op::Replace(a, b) => val.to_string().replace(a, b).parse().unwrap(),
+        Op::Octalize => format!("{val:o}").parse().unwrap(),
         Op::Backspace => val / 10,
     }
 }
