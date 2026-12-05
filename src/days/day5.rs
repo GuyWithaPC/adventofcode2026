@@ -72,19 +72,19 @@ fn operate_constrained(val: usize, op: Op) -> usize {
 fn part1(input: &str) -> usize {
     let (_, ops) = parse::full(input).expect("input failed to parse");
     let mut reachable: HashSet<usize> = HashSet::new();
-    reachable.insert(0);
+    let mut curr: Vec<usize> = Vec::new();
+    curr.push(0);
     for _ in 0..3 {
-        // honestly the worst iterator ever
-        for n in reachable
-            .iter()
-            .copied()
-            .collect::<Vec<usize>>()
-            .into_iter()
-        {
+        let mut next: Vec<usize> = Vec::new();
+        for n in curr {
             for &op in ops.iter() {
-                reachable.insert(operate(n, op));
+                let newn = operate(n, op);
+                if reachable.insert(newn) {
+                    next.push(newn);
+                }
             }
         }
+        curr = next;
     }
     reachable.into_iter().sum()
 }
@@ -92,21 +92,14 @@ fn part1(input: &str) -> usize {
 fn part2(input: &str) -> usize {
     let (_, ops) = parse::full(input).expect("input failed to parse");
     let mut reachable: HashSet<usize> = HashSet::new();
-    reachable.insert(0);
-    loop {
-        let mut new = false;
-        for n in reachable
-            .iter()
-            .copied()
-            .collect::<Vec<usize>>()
-            .into_iter()
-        {
-            for &op in ops.iter() {
-                new |= reachable.insert(operate_constrained(n, op))
+    let mut new: Vec<usize> = Vec::new();
+    new.push(0);
+    while let Some(n) = new.pop() {
+        for &op in ops.iter() {
+            let newn = operate_constrained(n, op);
+            if reachable.insert(newn) {
+                new.push(newn)
             }
-        }
-        if !new {
-            break;
         }
     }
     reachable.into_iter().sum()
